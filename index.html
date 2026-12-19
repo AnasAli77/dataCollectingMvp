@@ -153,6 +153,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .brand-splash,
             .brand-splash img {
                 animation-duration: 0.01s;
@@ -1563,9 +1564,11 @@
         // ==========================================
         // 6. STORAGE, PERMISSIONS & ADMIN AUTH
         // ==========================================
+        const ADMIN_UIDS = ['gPbILqHFfzcZsoueKPqAd8oHgWM2'];
+
         function canManage(item) {
-            if (!db || !currentUser) return true; // local mode
-            if (!currentUser.isAnonymous) return true; // signed-in admin
+            if (!db || !currentUser) return true;
+            if (!currentUser.isAnonymous || ADMIN_UIDS.includes(currentUser.uid)) return true;
             return Boolean(item.contributorId && item.contributorId === currentUser.uid);
         }
 
@@ -1576,7 +1579,7 @@
         }
 
         function updateAdminUI() {
-            const isAdminSession = Boolean(currentUser && !currentUser.isAnonymous);
+            const isAdminSession = Boolean(currentUser && (!currentUser.isAnonymous || ADMIN_UIDS.includes(currentUser.uid)));
             const icon = document.getElementById('adminIcon');
             const label = document.getElementById('adminLabel');
             const exportBtn = document.getElementById('btnExportModal');
